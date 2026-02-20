@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Curriculum Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">GenAI Curriculum Generator</h1>
+            <p class="hero-subtitle">Create AI-powered, personalized learning curricula tailored to your goals</p>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Input Form Section -->
+        <section class="form-section">
+            <div class="form-card">
+                <h2 class="section-title">Design Your Curriculum</h2>
+                <form id="curriculumForm" class="curriculum-form">
+                    <div class="form-grid">
+                        <!-- Skill Input -->
+                        <div class="form-group">
+                            <label for="skill" class="form-label">
+                                <span class="label-icon">🎯</span>
+                                Skill / Field
+                            </label>
+                            <input 
+                                type="text" 
+                                id="skill" 
+                                name="skill" 
+                                class="form-input" 
+                                placeholder="e.g., Artificial Intelligence, Web Development"
+                                required
+                            >
+                        </div>
+
+                        <!-- Level Dropdown -->
+                        <div class="form-group">
+                            <label for="level" class="form-label">
+                                <span class="label-icon">📚</span>
+                                Education Level
+                            </label>
+                            <select id="level" name="level" class="form-select" required>
+                                <option value="" disabled selected>Select level</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="BTech">BTech</option>
+                                <option value="Masters">Masters</option>
+                                <option value="Certification">Certification</option>
+                            </select>
+                        </div>
+
+                        <!-- Semesters Input -->
+                        <div class="form-group">
+                            <label for="semesters" class="form-label">
+                                <span class="label-icon">📅</span>
+                                Number of Semesters
+                            </label>
+                            <input 
+                                type="number" 
+                                id="semesters" 
+                                name="semesters" 
+                                class="form-input" 
+                                min="1" 
+                                max="8" 
+                                value="2"
+                                required
+                            >
+                        </div>
+
+                        <!-- Weekly Hours Input -->
+                        <div class="form-group">
+                            <label for="weeklyHours" class="form-label">
+                                <span class="label-icon">⏰</span>
+                                Weekly Study Hours
+                            </label>
+                            <input 
+                                type="text" 
+                                id="weeklyHours" 
+                                name="weeklyHours" 
+                                class="form-input" 
+                                placeholder="e.g., 15-20 hours"
+                                required
+                            >
+                        </div>
+
+                        <!-- Industry Focus Input -->
+                        <div class="form-group full-width">
+                            <label for="industryFocus" class="form-label">
+                                <span class="label-icon">🏢</span>
+                                Industry Focus
+                            </label>
+                            <input 
+                                type="text" 
+                                id="industryFocus" 
+                                name="industryFocus" 
+                                class="form-input" 
+                                placeholder="e.g., Healthcare, Finance, E-commerce, Manufacturing"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button type="submit" class="generate-btn" id="generateBtn">
+                        <span class="btn-icon">✨</span>
+                        Generate Curriculum
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSection" class="loading-section hidden">
+            <div class="spinner-container">
+                <div class="spinner"></div>
+                <p class="loading-text">AI is crafting your personalized curriculum...</p>
+                <p class="loading-subtext">This may take up to 2 minutes</p>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorSection" class="error-section hidden">
+            <div class="error-card">
+                <span class="error-icon">⚠️</span>
+                <p id="errorMessage" class="error-text"></p>
+                <button id="dismissError" class="dismiss-btn">Dismiss</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <!-- Summary Card -->
+            <div class="summary-card">
+                <h3 class="summary-title">Curriculum Overview</h3>
+                <p id="curriculumSummary" class="summary-text"></p>
+                <div class="summary-meta">
+                    <span class="meta-tag" id="skillTag"></span>
+                    <span class="meta-tag" id="levelTag"></span>
+                    <span class="meta-tag" id="hoursTag"></span>
+                </div>
+            </div>
+
+            <!-- Semesters Accordion -->
+            <div id="semestersContainer" class="semesters-container">
+                <!-- Dynamically populated by JavaScript -->
+            </div>
+
+            <!-- Capstone Section -->
+            <div id="capstoneSection" class="capstone-card hidden">
+                <h3 class="capstone-title">🎓 Capstone Project</h3>
+                <p id="capstoneText" class="capstone-text"></p>
+            </div>
+
+            <!-- Download Button -->
+            <div class="download-section">
+                <button id="downloadBtn" class="download-btn">
+                    <span class="btn-icon">📄</span>
+                    Download PDF
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Powered by Ollama LLM & Flask | GenAI Curriculum Generator</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
